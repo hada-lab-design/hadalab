@@ -275,9 +275,10 @@
   .span-6{grid-column:span 6}
   .span-5{grid-column:span 5}
   .span-4{grid-column:span 4}
-  .card.feature{flex-direction:row;align-items:center;gap:clamp(22px,3vw,40px);padding:clamp(22px,2.4vw,30px)}
-  .feature-copy{flex:1 1 42%;display:flex;flex-direction:column;gap:16px;min-width:0}
-  .feature-visual{flex:1 1 54%;margin-top:0;padding-top:0;min-width:0}
+  .card.feature{padding:clamp(22px,2.4vw,30px);gap:18px}
+  .feature-body{display:flex;align-items:center;gap:clamp(22px,3vw,42px);min-width:0}
+  .feature-copy{flex:1 1 40%;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .feature-visual{flex:1 1 56%;margin-top:0;padding-top:0;min-width:0}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .card-tag{
     display:inline-flex;align-items:center;gap:7px;
@@ -355,7 +356,7 @@
   .ui-ph-btn{display:block;height:11px;border-radius:5px;background:var(--ink);margin-top:2px}
 
   /* --- brand visual --- */
-  .brand-visual{display:flex;flex-direction:column;gap:12px;justify-content:flex-end;flex:1;max-width:460px;width:100%}
+  .brand-visual{display:flex;flex-direction:column;gap:12px;justify-content:flex-end;flex:1;max-width:460px;width:100%;padding:2px 2px 6px}
   .spec-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
   .spec-row span{
     font-size:10.5px;font-weight:600;color:#5A5A68;background:#FAFAFE;
@@ -363,7 +364,7 @@
   }
   .bcard{
     background:var(--ink);color:#fff;border-radius:14px;
-    padding:16px 16px 14px;transform:rotate(-3deg);
+    padding:16px 16px 14px;transform:rotate(-2deg);margin:2px 4px 8px;
     display:flex;flex-direction:column;gap:20px;
     box-shadow:0 22px 38px -26px rgba(17,17,21,.85);
   }
@@ -687,7 +688,7 @@
     .art-dome{width:58%;height:56%}
     .bento{grid-template-columns:1fr}
     .span-12,.span-8,.span-7,.span-6,.span-5,.span-4,.statement{grid-column:1/-1}
-    .card.feature{flex-direction:column;align-items:stretch;gap:18px}
+    .feature-body{flex-direction:column;align-items:stretch;gap:16px}
     .feature-visual{flex:1 1 auto}
     .section-head{gap:14px}
     .strip-inner{grid-template-columns:repeat(2,1fr);gap:10px 14px;padding-block:16px}
@@ -802,53 +803,55 @@
     <div class="bento">
       <!-- 1. web · mobile ui/ux product -->
       <article class="card span-12 feature reveal" data-work="product" role="button" tabindex="0" aria-label="웹 · 모바일 UI/UX 프로덕트 — 프로젝트 개요 보기">
-        <div class="feature-copy">
-          <div class="card-top">
-            <span class="card-tag">WEB · UI/UX</span>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </div>
-          <div>
-            <h3>웹 · 모바일 UI/UX 프로덕트</h3>
-            <p>소개 페이지부터 실제로 쓰는 화면까지. 정보 구조를 정리하고 와이어프레임에서 UI 시안, 반응형 구현까지 한 흐름으로 만듭니다.</p>
-          </div>
-          <div class="card-foot"><span class="mini-link">기획 · UI 시안 · 퍼블리싱</span><span aria-hidden="true">·</span><span>자세히 보기</span></div>
+        <div class="card-top">
+          <span class="card-tag">WEB · UI/UX</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </div>
-        <div class="card-visual feature-visual">
-          <div class="ui-mock" aria-hidden="true">
-            <div class="ui-window">
-              <div class="mock-bar">
-                <div class="mock-dots"><i></i><i></i><i></i></div>
-                <div class="mock-url">hadalab.studio / ui-kit</div>
-                <div class="mock-scale"><i></i><b></b><i></i></div>
-              </div>
-              <div class="ui-canvas">
-                <div class="ui-side">
-                  <span class="ui-side-mark">H</span>
-                  <i class="on"></i><i></i><i></i><i></i>
-                </div>
-                <div class="ui-main">
-                  <div class="ui-top">
-                    <span class="ui-crumb">DASHBOARD · UI PREVIEW</span>
-                    <span class="ui-pill"></span>
-                  </div>
-                  <div class="ui-tiles">
-                    <div class="ui-tile"><span></span><b></b><i></i></div>
-                    <div class="ui-tile"><span></span><b></b><i></i></div>
-                    <div class="ui-tile"><span></span><b></b><i></i></div>
-                  </div>
-                  <div class="ui-chart">
-                    <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i class="hi" style="--h:72%"></i><i style="--h:58%"></i><i style="--h:86%"></i><i style="--h:64%"></i>
-                  </div>
-                </div>
-              </div>
+        <div class="feature-body">
+          <div class="feature-copy">
+            <div>
+              <h3>웹 · 모바일 UI/UX 프로덕트</h3>
+              <p>소개 페이지부터 실제로 쓰는 화면까지. 정보 구조를 정리하고 와이어프레임에서 UI 시안, 반응형 구현까지 한 흐름으로 만듭니다.</p>
             </div>
-            <div class="ui-phone">
-              <span class="ui-phone-notch"></span>
-              <div class="ui-phone-body">
-                <span class="ui-ph-line w1"></span>
-                <span class="ui-ph-line w2"></span>
-                <span class="ui-ph-line"></span>
-                <span class="ui-ph-btn"></span>
+            <div class="card-foot"><span class="mini-link">기획 · UI 시안 · 퍼블리싱</span><span aria-hidden="true">·</span><span>자세히 보기</span></div>
+          </div>
+          <div class="card-visual feature-visual">
+            <div class="ui-mock" aria-hidden="true">
+              <div class="ui-window">
+                <div class="mock-bar">
+                  <div class="mock-dots"><i></i><i></i><i></i></div>
+                  <div class="mock-url">hadalab.studio / ui-kit</div>
+                  <div class="mock-scale"><i></i><b></b><i></i></div>
+                </div>
+                <div class="ui-canvas">
+                  <div class="ui-side">
+                    <span class="ui-side-mark">H</span>
+                    <i class="on"></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-top">
+                      <span class="ui-crumb">DASHBOARD · UI PREVIEW</span>
+                      <span class="ui-pill"></span>
+                    </div>
+                    <div class="ui-tiles">
+                      <div class="ui-tile"><span></span><b></b><i></i></div>
+                      <div class="ui-tile"><span></span><b></b><i></i></div>
+                      <div class="ui-tile"><span></span><b></b><i></i></div>
+                    </div>
+                    <div class="ui-chart">
+                      <i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i class="hi" style="--h:72%"></i><i style="--h:58%"></i><i style="--h:86%"></i><i style="--h:64%"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui-phone">
+                <span class="ui-phone-notch"></span>
+                <div class="ui-phone-body">
+                  <span class="ui-ph-line w1"></span>
+                  <span class="ui-ph-line w2"></span>
+                  <span class="ui-ph-line"></span>
+                  <span class="ui-ph-btn"></span>
+                </div>
               </div>
             </div>
           </div>
