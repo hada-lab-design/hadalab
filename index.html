@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HADALAB · 하다랩 — 브랜드의 첫인상을 설계하는 디지털 디자인 스튜디오</title>
+<meta name="description" content="로고·명함 같은 기본 브랜딩부터 사용자 경험(UX) 중심의 웹·모바일 화면, 실제 동작하는 웹사이트 구현까지. 민유미 대표의 1인 디자인 스튜디오 HADALAB.">
+<meta name="theme-color" content="#F8F8FA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HADALAB · 하다랩 — 디지털 디자인 스튜디오">
+<meta property="og:description" content="브랜드의 첫인상을 설계하는 디지털 디자인 스튜디오, 하다랩. 브랜딩 · UI/UX · 웹 제작과 배포까지 한 번에.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ============ base ============ */
+  :root{
+    --bg:#F8F8FA;
+    --card:#FFFFFF;
+    --line:#E6E6EE;
+    --ink:#111115;
+    --ink-2:#5A5A68;
+    --ink-3:#8A8A99;
+    --accent:#4F46E5;
+    --accent-soft:#EEF2FF;
+    --radius:22px;
+    --wrap:1160px;
+    --shadow-card:0 24px 50px -34px rgba(17,17,21,.28);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:92px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.lock{overflow:hidden}
+  h1,h2,h3,p,ul,figure,blockquote{margin:0}
+  ul{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:#DFE3FF;color:#1B1B4D}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+  .label{
+    font-size:11.5px;font-weight:800;letter-spacing:.16em;
+    color:var(--accent);text-transform:uppercase;
+  }
+  .skip{
+    position:absolute;left:-9999px;top:0;z-index:200;
+    background:#fff;color:var(--ink);padding:12px 18px;border-radius:0 0 10px 0;font-weight:700;
+  }
+  .skip:focus{left:0}
+
+  /* ============ buttons ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 24px;border-radius:12px;border:1px solid transparent;
+    font-size:15px;font-weight:650;letter-spacing:-.015em;line-height:1;
+    cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .btn .arw{transition:transform .18s ease}
+  .btn:hover .arw{transform:translateX(3px)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:#000;transform:translateY(-1px);box-shadow:0 12px 22px -14px rgba(17,17,21,.7)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:#DCDCE5}
+  .btn.ghost:hover{border-color:#C4C4D4;background:#FCFCFE;transform:translateY(-1px)}
+  .btn.accent{background:var(--accent);color:#fff}
+  .btn.accent:hover{background:#433BD2;transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(79,70,229,.8)}
+  .btn.small{padding:11px 16px;font-size:13.5px;border-radius:10px}
+
+  /* ============ header ============ */
+  header#topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(248,248,250,.82);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+    backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease,background .2s ease;
+  }
+  header#topbar.scrolled{border-bottom-color:#E9E9F1;background:rgba(248,248,250,.94)}
+  .hdr{display:flex;align-items:center;gap:24px;height:74px}
+  .logo{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:19px;font-weight:800;letter-spacing:-.05em;
+  }
+  .logo .logo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:6px}
+  .nav-links{display:flex;align-items:center;gap:30px;margin-left:28px}
+  .nav-links a{
+    position:relative;font-size:14px;font-weight:500;color:#55555F;
+    padding:6px 0;transition:color .16s ease;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:50%;bottom:-9px;width:4px;height:4px;border-radius:50%;
+    background:var(--accent);transform:translate(-50%,4px);opacity:0;transition:.18s ease;
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.active{color:var(--ink);font-weight:600}
+  .nav-links a.active::after{opacity:1;transform:translate(-50%,0)}
+  .hdr-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--ink);color:#fff;border-radius:999px;
+    padding:11px 18px;font-size:13px;font-weight:600;letter-spacing:-.01em;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .nav-cta:hover{background:#000;transform:translateY(-1px)}
+  .nav-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid #E1E1EB;background:#fff}
+  .nav-toggle span{display:block;width:16px;height:1.6px;background:var(--ink);margin:3.4px auto;border-radius:2px;transition:.2s ease}
+  #topbar.open .nav-toggle span:first-child{transform:translateY(5px) rotate(45deg)}
+  #topbar.open .nav-toggle span:last-child{transform:translateY(-5px) rotate(-45deg)}
+
+  /* ============ hero ============ */
+  .hero{
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    gap:clamp(26px,3.2vw,44px);align-items:center;
+    padding-top:clamp(38px,5.4vw,66px);padding-bottom:clamp(34px,4.6vw,54px);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid #E4E4EE;border-radius:999px;
+    padding:7px 14px;font-size:11px;font-weight:700;letter-spacing:.13em;
+    color:var(--accent);margin-bottom:22px;
+  }
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block}
+  h1{
+    font-size:clamp(30px,3.2vw,44px);
+    font-weight:800;line-height:1.16;letter-spacing:-.05em;
+    margin-bottom:22px;color:var(--ink);
+  }
+  h1 .hl-a,h1 .hl-b,h1 .hl-c{display:inline}
+  @media (min-width:861px){
+    h1 .hl-a,h1 .hl-b,h1 .hl-c{display:block}
+  }
+  h1 .accent{color:var(--accent)}
+  h1 .h1-dot{color:var(--accent)}
+  .hero-sub{
+    font-size:clamp(15px,1.35vw,17.5px);line-height:1.72;color:var(--ink-2);
+    max-width:33em;margin-bottom:30px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:0;
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+  .hero-meta > div{
+    padding-right:20px;margin-right:20px;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;gap:2px;min-width:0;
+  }
+  .hero-meta > div:last-child{border-right:0;margin-right:0;padding-right:0}
+  .hero-meta b{font-size:13px;font-weight:700;letter-spacing:-.01em}
+  .hero-meta span{font-size:12px;color:var(--ink-3);letter-spacing:0}
+
+  /* hero art */
+  .hero-art{
+    position:relative;aspect-ratio:1/0.94;width:100%;
+    border-radius:26px;overflow:hidden;background:#fff;
+    border:1px solid var(--line);
+    box-shadow:0 40px 70px -50px rgba(17,17,21,.4);
+  }
+  .art-stripes{
+    position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(17,17,21,.055) 0 1px,transparent 1px 9px);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.12) 100%);
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.12) 100%);
+  }
+  .art-glow{
+    position:absolute;width:70%;aspect-ratio:1;left:-14%;top:-22%;border-radius:50%;
+    background:radial-gradient(circle,rgba(79,70,229,.10),transparent 68%);
+  }
+  .art-dome{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:0;
+    width:54%;height:50%;
+    background:linear-gradient(170deg,#6A61F5 0%,#5A50EB 42%,#4A41DA 84%,#453CD4 100%);
+    border-radius:50% 50% 0 0/100% 100% 0 0;
+    box-shadow:inset 0 -26px 50px rgba(36,29,140,.22);
+  }
+  .art-dome::after{
+    content:"";position:absolute;left:18%;right:18%;top:4%;height:18%;
+    border-radius:50%;
+    background:radial-gradient(50% 100% at 50% 0%,rgba(255,255,255,.22),transparent 74%);
+  }
+  .art-base{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:0;
+    width:66%;height:14px;
+    background:radial-gradient(50% 100% at 50% 40%,rgba(58,50,198,.22),transparent 70%);
+    filter:blur(2px);
+  }
+  .art-floor{
+    position:absolute;left:9%;right:9%;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(17,17,21,.18),transparent);
+  }
+  .art-tag{
+    position:absolute;top:16px;left:18px;
+    font-size:10px;font-weight:800;letter-spacing:.22em;color:#9A9AAC;
+  }
+  .art-chip{
+    position:absolute;left:16px;bottom:16px;
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.94);border:1px solid #E7E7F1;border-radius:999px;
+    padding:8px 13px;font-size:11.5px;color:#4A4A56;
+    box-shadow:0 12px 26px -18px rgba(17,17,21,.6);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .art-chip b{font-weight:700;color:var(--ink)}
+  .dot-live{width:6px;height:6px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16);animation:pulse 2.4s ease-in-out infinite}
+  .art-card{
+    position:absolute;right:15px;top:15px;
+    width:46%;max-width:168px;background:#fff;border:1px solid #E9E9F2;border-radius:12px;
+    padding:12px;box-shadow:0 20px 40px -26px rgba(17,17,21,.4);
+    transform:rotate(-2deg);
+  }
+  .art-card .ac-lbl{font-size:8.5px;letter-spacing:.16em;color:#9A9AAC;font-weight:800;margin-bottom:8px}
+  .art-card .ac-line{height:5px;border-radius:99px;background:#EFEFF6;margin-bottom:5px}
+  .art-card .ac-line.w1{width:82%;background:#DDE0FB}
+  .art-card .ac-line.w2{width:62%}
+  .art-card .ac-line.w3{width:40%}
+
+  /* ============ strip ============ */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+  .strip-inner{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding-block:18px;
+  }
+  .strip-inner span{
+    position:relative;display:flex;align-items:center;gap:9px;
+    font-size:12.5px;font-weight:600;color:#4A4A56;letter-spacing:-.01em;
+  }
+  .strip-inner span::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:#C9C9DA;flex:0 0 auto;
+  }
+
+  /* ============ section shell ============ */
+  .section{padding-block:clamp(54px,7.4vw,92px)}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:32px;
+    margin-bottom:26px;flex-wrap:wrap;
+  }
+  .section-head .label{margin-bottom:10px;display:block}
+  .section-head h2{
+    font-size:clamp(24px,2.9vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.28;
+  }
+  .head-desc{
+    max-width:34ch;font-size:13.5px;line-height:1.68;color:var(--ink-2);
+    padding-bottom:4px;
+  }
+
+  /* ============ bento ============ */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(20px,2.1vw,26px);
+    text-align:left;cursor:pointer;
+    transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);border-color:#D5D8F6;box-shadow:var(--shadow-card);
+  }
+  .card:active{transform:translateY(-1px)}
+  .span-7{grid-column:span 7}
+  .span-5{grid-column:span 5}
+  .span-4{grid-column:span 4}
+  .span-8{grid-column:span 8}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .card-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:10px;font-weight:800;letter-spacing:.11em;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:5px 9px 5px 11px;
+  }
+  .card-tag .live{width:5px;height:5px;border-radius:50%;background:#10B981}
+  .card-arrow{
+    width:30px;height:30px;border-radius:50%;border:1px solid #E6E6F0;
+    display:grid;place-items:center;font-size:12px;color:#8A8A99;
+    transition:.2s ease;flex:0 0 auto;
+  }
+  .card:hover .card-arrow{background:var(--accent);border-color:var(--accent);color:#fff;transform:translate(2px,-2px)}
+  .card h3{font-size:clamp(17px,1.7vw,20px);font-weight:750;letter-spacing:-.03em;line-height:1.35;margin-bottom:8px}
+  .card p{font-size:13.5px;line-height:1.68;color:var(--ink-2)}
+  .card-visual{margin-top:auto;padding-top:6px}
+  .card-foot{
+    display:flex;align-items:center;gap:6px;margin-top:2px;
+    font-size:11.5px;font-weight:600;color:#8A8A99;
+  }
+  .card-foot .mini-link{color:var(--accent)}
+
+  /* --- mock: live web --- */
+  .mock{
+    border:1px solid #E8E9F2;border-radius:14px;background:#FCFCFE;overflow:hidden;
+    box-shadow:0 18px 34px -30px rgba(17,17,21,.5);
+  }
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;border-bottom:1px solid #EFEFF6}
+  .mock-dots{display:flex;gap:4px}
+  .mock-dots i{display:block;width:6px;height:6px;border-radius:50%;background:#DCDCE8}
+  .mock-url{
+    flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10px;color:#9A9AAC;letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mock-live{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:9px;font-weight:800;letter-spacing:.08em;color:#0E9F6E;
+    background:#E9F8F0;border-radius:999px;padding:3px 7px;
+  }
+  .mock-live span{width:4px;height:4px;border-radius:50%;background:#10B981}
+  .mock-tabs{display:flex;gap:4px;padding:10px 12px 4px;overflow:hidden}
+  .mock-tabs b{font-size:10px;font-weight:600;color:#8A8A99;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .mock-tabs b.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .mrow{
+    display:grid;grid-template-columns:1fr 74px 56px;align-items:center;gap:8px;
+    padding:8px 12px;border-top:1px solid #F2F2F8;
+  }
+  .mrow .n{font-size:11.5px;font-weight:600;color:#3E3E4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar{height:5px;border-radius:99px;background:#EDEDF6;overflow:hidden}
+  .mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#B6BEFB,#4F46E5)}
+  .chg{font-size:10.5px;font-weight:800;text-align:right;letter-spacing:-.02em}
+  .chg.up{color:#0E9F6E}
+  .chg.down{color:#D24A4A}
+  .chg.flat{color:#9A9AAC}
+  .mock-foot{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:8px 12px;border-top:1px solid #EFEFF6;background:#FBFBFE;
+    font-size:9.5px;color:#9A9AAC;
+  }
+
+  /* --- brand visual --- */
+  .brand-visual{display:flex;flex-direction:column;gap:12px;justify-content:flex-end;flex:1;max-width:460px;width:100%}
+  .spec-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+  .spec-row span{
+    font-size:10.5px;font-weight:600;color:#5A5A68;background:#FAFAFE;
+    border:1px solid #ECEDF5;border-radius:7px;padding:5px 8px;
+  }
+  .bcard{
+    background:var(--ink);color:#fff;border-radius:14px;
+    padding:16px 16px 14px;transform:rotate(-3deg);
+    display:flex;flex-direction:column;gap:20px;
+    box-shadow:0 22px 38px -26px rgba(17,17,21,.85);
+  }
+  .bcard-mark{
+    width:26px;height:26px;border-radius:8px;background:var(--accent);
+    display:grid;place-items:center;font-size:12px;font-weight:800;
+  }
+  .bcard-name{font-size:13px;font-weight:800;letter-spacing:.18em}
+  .bcard-role{font-size:8.5px;letter-spacing:.18em;color:#A5A5BA;margin-top:3px}
+  .swatches{display:flex;gap:8px}
+  .swatches i{flex:1;height:40px;border-radius:10px;border:1px solid rgba(17,17,21,.07);position:relative}
+  .swatches i::after{
+    content:attr(data-c);position:absolute;left:7px;bottom:5px;
+    font-size:8px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.75);
+  }
+  .swatches i.light::after{color:rgba(17,17,21,.45)}
+
+  /* --- ux visual --- */
+  .journey{display:flex;align-items:stretch;gap:5px;margin-bottom:18px;max-width:540px}
+  .jnode{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:#fff;border:1px solid #E8E9F2;border-radius:10px;padding:9px 4px;
+    font-size:10.5px;font-weight:600;color:#4A4A56;
+  }
+  .jnode span{font-size:8px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+  .jline{align-self:center;flex:0 0 8px;height:1px;background:#D9DBEA}
+  .ux-chart{display:flex;align-items:flex-end;gap:7px;height:70px;padding-bottom:16px;max-width:540px}
+  .ubar{
+    flex:1;height:var(--h);border-radius:5px 5px 3px 3px;
+    background:linear-gradient(180deg,#D3D7FC,#EDEFFE);position:relative;
+  }
+  .ubar.hi{background:linear-gradient(180deg,#5B52EC,#837CF6)}
+  .ubar em{
+    position:absolute;bottom:-17px;left:0;right:0;text-align:center;
+    font-style:normal;font-size:8.5px;color:#9A9AAC;letter-spacing:.02em;
+  }
+
+  /* --- content visual --- */
+  .post{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E8E9F2;border-radius:14px;padding:10px;max-width:600px}
+  .post-thumb{
+    position:relative;flex:0 0 auto;width:78px;height:62px;border-radius:9px;overflow:hidden;
+    background:linear-gradient(150deg,#EAF2E4,#CFE2C6 60%,#BFD8B6);
+  }
+  .post-thumb::before{
+    content:"";position:absolute;right:-14px;bottom:-18px;width:52px;height:52px;border-radius:50%;
+    background:rgba(255,255,255,.55);
+  }
+  .post-thumb::after{
+    content:"";position:absolute;left:10px;top:12px;width:16px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:rgba(90,140,80,.35);transform:rotate(-18deg);
+  }
+  .thumb-badge{
+    position:absolute;left:6px;bottom:6px;z-index:1;
+    font-size:8px;font-weight:800;color:#3F7A3F;background:rgba(255,255,255,.9);
+    border-radius:4px;padding:2px 5px;letter-spacing:.02em;
+  }
+  .post-lines{flex:1;min-width:0}
+  .post-lines b{display:block;font-size:11.5px;font-weight:700;line-height:1.4;color:#2C2C36;margin-bottom:8px}
+  .post-lines i{display:block;height:5px;border-radius:99px;background:#F0F0F7;margin-bottom:5px}
+  .post-lines i.short{width:58%}
+  .cal{display:flex;gap:5px;margin-top:14px;max-width:600px}
+  .cal i{
+    flex:1;text-align:center;font-style:normal;font-size:9.5px;color:#8A8A99;
+    border:1px solid #E8E9F2;border-radius:7px;padding:6px 0;background:#fff;
+  }
+  .cal i.on{background:var(--accent-soft);border-color:#DBDFFF;color:var(--accent);font-weight:800}
+
+  /* --- statement tile --- */
+  .statement{
+    grid-column:span 12;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.4vw,30px);
+    align-items:center;background:linear-gradient(118deg,#FFFFFF 0%,#F4F5FF 100%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(22px,2.6vw,34px);cursor:default;
+  }
+  .statement:hover{transform:none;box-shadow:none;border-color:var(--line)}
+  .qmark{
+    font-family:Georgia,'Times New Roman',serif;font-size:clamp(56px,7vw,88px);
+    line-height:.62;color:#C6CBF8;font-weight:700;user-select:none;
+  }
+  .statement p{font-size:clamp(16px,1.9vw,21px);font-weight:650;letter-spacing:-.025em;line-height:1.52;color:#1B1B24}
+  .statement small{
+    display:block;margin-top:10px;font-size:10.5px;font-weight:800;
+    letter-spacing:.16em;color:var(--accent);
+  }
+
+  /* ============ services ============ */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .svc{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:clamp(18px,2vw,24px);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .svc:hover{transform:translateY(-3px);border-color:#D8DBF7;box-shadow:var(--shadow-card)}
+  .svc-no{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
+  .svc h3{font-size:15.5px;font-weight:750;letter-spacing:-.02em;margin-bottom:7px}
+  .svc p{font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+  .process{
+    margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:18px clamp(16px,2vw,26px);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  }
+  .pstep{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:#3E3E4A}
+  .pstep b{
+    display:inline-grid;place-items:center;min-width:22px;height:20px;
+    font-size:9.5px;font-weight:800;letter-spacing:.04em;
+    color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:0 4px;
+  }
+  .pstep::after{content:"→";margin-left:2px;color:#CFCFDC;font-size:12px}
+  .pstep:last-child::after{display:none}
+
+  /* ============ packages ============ */
+  .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .pkg{
+    position:relative;display:flex;flex-direction:column;
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:clamp(20px,2.2vw,28px);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .pkg:hover{transform:translateY(-3px);box-shadow:var(--shadow-card)}
+  .pkg.featured{
+    border:1.5px solid var(--accent);
+    background:linear-gradient(180deg,#FCFCFF 0%,#FFFFFF 60%);
+    box-shadow:0 30px 60px -44px rgba(79,70,229,.65);
+  }
+  .pkg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .pkg-no{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9A9AAC}
+  .pkg-badge{
+    display:none;font-size:10px;font-weight:800;letter-spacing:.06em;
+    color:#fff;background:var(--accent);border-radius:999px;padding:5px 11px;
+  }
+  .pkg.featured .pkg-no{color:var(--accent)}
+  .pkg.featured .pkg-badge{display:inline-flex}
+  .pkg h3{font-size:19px;font-weight:750;letter-spacing:-.03em;margin-bottom:5px}
+  .pkg-for{font-size:12.5px;color:var(--ink-2);margin-bottom:20px}
+  .pkg-price{
+    font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-.035em;
+    padding-bottom:18px;border-bottom:1px solid #EFEFF6;margin-bottom:18px;
+  }
+  .pkg-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+  .pkg-list li{display:flex;gap:9px;font-size:13px;line-height:1.55;color:#3E3E4A}
+  .pkg-list li::before{
+    content:"";flex:0 0 auto;width:15px;height:15px;margin-top:3px;border-radius:50%;
+    background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5 8.2 9 3.8' fill='none' stroke='%234F46E5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px 11px no-repeat;
+  }
+  .pkg .pkg-cta{margin-top:auto;width:100%}
+
+  /* ============ contact ============ */
+  .contact{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px;align-items:start}
+  .contact-left{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(24px,2.6vw,34px);
+  }
+  .contact-left h2{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.32;margin:10px 0 12px}
+  .contact-left > p{font-size:13.5px;line-height:1.7;color:var(--ink-2);margin-bottom:24px}
+  .email-copy{
+    display:flex;align-items:center;gap:12px;width:100%;
+    background:#FBFBFE;border:1px solid #E4E5F0;border-radius:12px;
+    padding:13px 14px;text-align:left;transition:.18s ease;
+  }
+  .email-copy:hover{border-color:#C9CCEE;background:#F7F8FF}
+  .email-copy .mono{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;letter-spacing:.01em;color:#2C2C36;flex:1;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .email-copy .copy-ic{color:#8A8A99;flex:0 0 auto}
+  .email-copy .copy-hint{
+    font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent);
+    background:var(--accent-soft);border-radius:6px;padding:4px 7px;flex:0 0 auto;
+  }
+  .contact-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tell-list{display:grid;gap:9px;margin-top:22px;padding-top:20px;border-top:1px solid #F0F0F6}
+  .tell-list .tell-lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#6E6E7C;margin-bottom:2px}
+  .tell-list .tell-lbl::before{display:none}
+  .tell-list li{display:flex;gap:8px;font-size:12.5px;line-height:1.6;color:#3E3E4A}
+  .tell-list li::before{content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:#B9BDF2;margin-top:8px}
+  .contact-note{
+    margin-top:20px;padding-top:16px;border-top:1px solid #F0F0F6;
+    font-size:11.5px;line-height:1.65;color:#8A8A99;
+  }
+  .contact-right{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(22px,2.4vw,30px);
+  }
+  .contact-right .form-title{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:16px;
+  }
+  .contact-right .form-title h3{font-size:15px;font-weight:750;letter-spacing:-.02em}
+  .contact-right .form-title span{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9A9AAC}
+
+  /* form */
+  .qf{display:grid;gap:13px}
+  .field{display:grid;gap:6px}
+  .field > span{font-size:11.5px;font-weight:700;color:#3E3E4A;letter-spacing:-.005em}
+  .field .req{font-style:normal;font-size:9.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px}
+  .field input,.field select,.field textarea{
+    width:100%;border:1px solid #E2E3ED;border-radius:10px;
+    padding:12px 13px;font:inherit;font-size:13.5px;color:var(--ink);
+    background:#FCFCFE;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.8 6 7.8 9 4.8' fill='none' stroke='%238A8A99' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:12px;
+    padding-right:34px;
+  }
+  .field textarea{resize:vertical;min-height:104px;line-height:1.6}
+  .field input::placeholder,.field textarea::placeholder{color:#A9A9B8}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--accent);background:#fff;
+    box-shadow:0 0 0 3px rgba(79,70,229,.13);
+  }
+  .qf .qf-submit{width:100%;margin-top:2px}
+  .qnote{display:block;font-size:11px;line-height:1.65;color:#9A9AAC}
+  .quote-result{
+    display:none;margin-top:4px;padding:14px;
+    background:#F7F8FF;border:1px dashed #C9CDF8;border-radius:12px;
+  }
+  .quote-result.on{display:block;animation:fadeIn .25s ease}
+  .quote-preview{
+    margin:0 0 12px;padding:12px;max-height:200px;overflow:auto;
+    background:#fff;border:1px solid #E8E9F2;border-radius:10px;
+    font-family:inherit;font-size:12px;line-height:1.72;letter-spacing:0;color:#3E3E4A;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .result-acts{display:flex;flex-wrap:wrap;gap:8px}
+  .result-acts .btn{padding:11px 16px;font-size:12.5px;border-radius:10px}
+
+  /* ============ footer ============ */
+  footer{border-top:1px solid var(--line);padding-block:34px 40px;background:rgba(255,255,255,.5)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+  .foot-brand{max-width:30ch}
+  .foot-desc{font-size:12px;line-height:1.7;color:#8A8A99;margin-top:10px}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:22px;font-size:12.5px;font-weight:500;color:#55555F}
+  .foot-nav a:hover{color:var(--accent)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding-top:20px;border-top:1px solid #EFEFF6;
+    font-size:11.5px;color:#9A9AAC;
+  }
+  .foot-bottom a{color:#6E6E7C}
+  .foot-bottom a:hover{color:var(--accent)}
+
+  /* ============ modal ============ */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:90;
+    display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(17,17,21,.42);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    opacity:0;transition:opacity .18s ease;
+  }
+  .modal-backdrop[hidden]{display:none}
+  .modal-backdrop.on{opacity:1}
+  .modal{
+    position:relative;width:100%;max-width:540px;max-height:calc(100dvh - 36px);
+    overflow:auto;overscroll-behavior:contain;
+    background:#fff;border-radius:20px;padding:clamp(22px,3vw,32px);
+    box-shadow:0 50px 90px -40px rgba(17,17,21,.55);
+    transform:translateY(12px) scale(.99);transition:transform .22s cubic-bezier(.16,1,.3,1);
+  }
+  .modal-backdrop.on .modal{transform:none}
+  .modal-x{
+    position:absolute;top:14px;right:14px;
+    width:32px;height:32px;border-radius:50%;background:#F4F4F9;color:#6E6E7C;
+    display:grid;place-items:center;font-size:13px;line-height:1;transition:.16s ease;
+  }
+  .modal-x:hover{background:#E9E9F2;color:var(--ink)}
+  .m-tag{
+    display:inline-flex;font-size:9.5px;font-weight:800;letter-spacing:.14em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;
+    padding:5px 10px;margin-bottom:14px;
+  }
+  .m-title{font-size:clamp(20px,2.6vw,25px);font-weight:800;letter-spacing:-.04em;line-height:1.32;margin-bottom:10px;padding-right:30px}
+  .m-sum{font-size:13.5px;line-height:1.72;color:var(--ink-2);margin-bottom:20px}
+  .m-meta{display:grid;gap:4px;margin-bottom:18px}
+  .m-lbl{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#9A9AAC}
+  .m-meta p{font-size:12.5px;font-weight:600;color:#3E3E4A;line-height:1.6}
+  .m-list-wrap{margin-bottom:18px}
+  .m-list{display:grid;gap:8px;margin-top:8px}
+  .m-list li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.65;color:#3E3E4A}
+  .m-list li::before{
+    content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#B9BDF2;
+  }
+  .m-note{
+    display:none;font-size:11px;line-height:1.6;color:#8A8A99;
+    background:#FAFAFE;border:1px solid #EDEEF6;border-radius:10px;
+    padding:10px 12px;margin-bottom:18px;
+  }
+  .m-note.on{display:block}
+  .m-link{width:100%}
+  .modal .form-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-right:34px}
+  .modal .form-title h3{font-size:15px;font-weight:750;letter-spacing:-.02em;padding-right:28px}
+  .modal .form-title span{font-size:10px;font-weight:700;letter-spacing:.06em;color:#9A9AAC}
+
+  /* ============ toast ============ */
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:120;
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:#111115;color:#fff;border-radius:12px;
+    padding:12px 18px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    box-shadow:0 24px 44px -22px rgba(0,0,0,.6);
+    transition:opacity .22s ease,transform .22s ease;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ motion ============ */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* ============ responsive ============ */
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr;gap:30px}
+    .hero-art{max-width:540px;margin-inline:auto;aspect-ratio:1/0.86}
+    .bento{grid-template-columns:1fr}
+    .span-7,.span-5,.span-4,.span-8,.statement{grid-column:1/-1}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .packages{grid-template-columns:1fr;gap:12px}
+    .contact{grid-template-columns:1fr}
+    .pkg-list{margin-bottom:18px}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .nav-toggle{display:flex}
+    #topbar.open .nav-links{
+      display:flex;position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;align-items:stretch;gap:2px;
+      margin:0;padding:10px clamp(20px,4vw,40px) 18px;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 26px 40px -30px rgba(17,17,21,.4);
+    }
+    #topbar.open .nav-links a{padding:12px 0;font-size:15px;border-bottom:1px solid #F2F2F8}
+    #topbar.open .nav-links a:last-child{border-bottom:0}
+    .nav-links a::after{display:none}
+    .head-desc{max-width:none}
+  }
+  @media (max-width:760px){
+    .hero-art{aspect-ratio:1/0.76}
+    .art-dome{width:58%;height:56%}
+    .bento{grid-template-columns:1fr}
+    .span-7,.span-5,.span-4,.span-8,.statement{grid-column:1/-1}
+    .section-head{gap:14px}
+    .strip-inner{grid-template-columns:repeat(2,1fr);gap:10px 14px;padding-block:16px}
+    .strip-inner span{font-size:12px}
+    .process{grid-template-columns:1fr 1fr;gap:12px 10px}
+    .pstep::after{display:none}
+    .statement{grid-template-columns:1fr;gap:6px}
+    .qmark{font-size:34px;line-height:.6}
+    .hero-meta{gap:14px 0}
+    .hero-meta > div{flex:1 1 45%}
+    .hero-meta > div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
+    .hero-meta > div:nth-child(3){flex-basis:100%;border-top:1px solid #F2F2F8;padding-top:12px;margin-top:2px}
+  }
+  @media (max-width:480px){
+    .hdr{height:66px;gap:12px}
+    .logo{font-size:17.5px}
+    .nav-cta{padding:10px 13px;font-size:12px}
+    .nav-cta .cta-txt{display:none}
+    .nav-cta::before{content:"문의";font-size:12px}
+    .hero-meta b{font-size:12.5px}
+    .hero-meta span{font-size:11.5px}
+    .card{padding:20px}
+    .statement{padding:22px}
+    .modal{padding:22px}
+    .contact-note{font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">본문 바로가기</a>
+
+<!-- ============ header ============ -->
+<header id="topbar">
+  <div class="wrap hdr">
+    <a class="logo" href="#top" aria-label="HADALAB 홈으로">HADALAB<span class="logo-dot" aria-hidden="true"></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+      <a href="#work" data-spy="work">Work</a>
+      <a href="#services" data-spy="services">Services</a>
+      <a href="#packages" data-spy="packages">Packages</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="nav-cta" type="button" data-open-quote>
+        <span class="cta-txt">프로젝트 문의</span><span aria-hidden="true">→</span>
+      </button>
+      <button class="nav-toggle" type="button" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ hero ============ -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow reveal"><i aria-hidden="true"></i>UI/UX · BRANDING · WEB STUDIO</div>
+      <h1 class="reveal"><span class="hl-a">브랜드의 첫인상을 설계하는 </span><span class="hl-b">디지털 디자인 스튜디오, </span><span class="hl-c"><span class="accent">하다랩</span><span class="h1-dot">.</span></span></h1>
+      <p class="hero-sub reveal">로고·명함 같은 기본 브랜딩부터 사용자 경험(UX) 중심의 웹·모바일 화면, 실제 동작하는 웹사이트 구현까지 한 번에 만듭니다.</p>
+      <div class="hero-actions reveal">
+        <button class="btn primary" type="button" data-open-quote>견적 · 작업 문의하기 <span class="arw" aria-hidden="true">→</span></button>
+        <a class="btn ghost" href="#work">작업물 둘러보기</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div><b>1인 스튜디오</b><span>기획 · 디자인 · 구현 직접</span></div>
+        <div><b>라이브 웹 운영</b><span>노블시티 시세표 서비스 중</span></div>
+        <div><b>문의</b><span>eno0213@naver.com</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="art-stripes"></div>
+      <div class="art-glow"></div>
+      <div class="art-base"></div>
+      <div class="art-dome"></div>
+      <div class="art-floor"></div>
+      <div class="art-tag">STUDIO · 2026</div>
+      <div class="art-card">
+        <div class="ac-lbl">HADALAB / UI</div>
+        <div class="ac-line w1"></div>
+        <div class="ac-line w2"></div>
+        <div class="ac-line w3"></div>
+      </div>
+      <div class="art-chip"><span class="dot-live"></span>지금 운영 중 <b>노블시티 시세표</b></div>
+    </div>
+  </section>
+
+  <!-- ============ capability strip ============ -->
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span>로고 · 명함 브랜딩</span>
+      <span>웹 · 모바일 UI/UX</span>
+      <span>랜딩 · 포트폴리오 웹</span>
+      <span>퍼블리싱 · 배포까지</span>
+    </div>
+  </div>
+
+  <!-- ============ work ============ -->
+  <section class="section wrap" id="work">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Selected Work</span>
+        <h2>하다랩이 만든 화면과 경험</h2>
+      </div>
+      <p class="head-desc">기획부터 디자인, 구현과 배포까지 직접 마친 작업을 중심으로 정리했습니다. 카드를 누르면 프로젝트 개요를 볼 수 있어요.</p>
+    </div>
+
+    <div class="bento">
+      <!-- 1. live web -->
+      <article class="card span-7 reveal" data-work="noblecity" role="button" tabindex="0" aria-label="노블시티 실시간 시세표 웹 — 프로젝트 개요 보기">
+        <div class="card-top">
+          <span class="card-tag"><span class="live" aria-hidden="true"></span>LIVE WEB SERVICE</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <h3>노블시티 실시간 시세표 웹</h3>
+          <p>게임 경제 서버의 시세를 한 화면에. 원가 계산기와 전일 대비 변동, 매일 자동 갱신까지 직접 기획하고 구축해 지금도 운영 중인 서비스입니다.</p>
+        </div>
+        <div class="card-visual">
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <div class="mock-url">noblecity-prices</div>
+              <div class="mock-live"><span></span>LIVE</div>
+            </div>
+            <div class="mock-tabs">
+              <b class="on">경제뉴스</b><b>공업품</b><b>재료</b><b>수익 계산기</b>
+            </div>
+            <div class="mrow"><span class="n">참나무 판자</span><span class="mbar"><i style="width:74%"></i></span><span class="chg up">▲ 2.4%</span></div>
+            <div class="mrow"><span class="n">그릇</span><span class="mbar"><i style="width:52%"></i></span><span class="chg down">▼ 0.8%</span></div>
+            <div class="mrow"><span class="n">종이</span><span class="mbar"><i style="width:38%"></i></span><span class="chg up">▲ 1.1%</span></div>
+            <div class="mrow"><span class="n">횃불</span><span class="mbar"><i style="width:26%"></i></span><span class="chg flat">— 0.0%</span></div>
+            <div class="mock-foot"><span>전일 대비 변동</span><span>매일 01:10 자동 갱신</span></div>
+          </div>
+          <div class="card-foot"><span class="mini-link">실제 운영 중인 서비스</span><span aria-hidden="true">·</span><span>자세히 보기</span></div>
+        </div>
+      </article>
+
+      <!-- 2. brand identity -->
+      <article class="card span-5 reveal" data-work="brand" role="button" tabindex="0" aria-label="브랜드 아이덴티티와 인쇄물 — 프로젝트 개요 보기">
+        <div class="card-top">
+          <span class="card-tag">BRAND IDENTITY</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <h3>브랜드 아이덴티티 &amp; 인쇄물</h3>
+          <p>1인 사업자·소상공인의 첫인상을 만드는 기본기. 로고와 컬러, 명함, SNS 톤앤매너를 한 세트로 맞춥니다.</p>
+        </div>
+        <div class="card-visual brand-visual" aria-hidden="true">
+          <div class="spec-row"><span>로고 기본형</span><span>명함 2종</span><span>SNS 세트</span></div>
+          <div class="bcard">
+            <div class="bcard-mark">H</div>
+            <div>
+              <div class="bcard-name">HADALAB</div>
+              <div class="bcard-role">Brand Identity</div>
+            </div>
+          </div>
+          <div class="swatches">
+            <i style="background:#111115" data-c="#111115"></i>
+            <i style="background:#4F46E5" data-c="#4F46E5"></i>
+            <i style="background:#EEF2FF" class="light" data-c="#EEF2FF"></i>
+            <i style="background:#D9D9E6" class="light" data-c="#D9D9E6"></i>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. ux / information design -->
+      <article class="card span-5 reveal" data-work="ux" role="button" tabindex="0" aria-label="UX 디자인과 정보디자인 — 프로젝트 개요 보기">
+        <div class="card-top">
+          <span class="card-tag">UX · INFORMATION DESIGN</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <h3>UX 디자인 &amp; 정보디자인</h3>
+          <p>무인매장 이용 경험처럼 사람이 화면과 마주치는 순간을 설계합니다. 데이터를 읽기 쉬운 구조와 인포그래픽으로 바꾸는 일도 함께 합니다.</p>
+        </div>
+        <div class="card-visual" aria-hidden="true">
+          <div class="journey">
+            <div class="jnode"><span>01</span>입장</div>
+            <div class="jline"></div>
+            <div class="jnode"><span>02</span>탐색</div>
+            <div class="jline"></div>
+            <div class="jnode"><span>03</span>결제</div>
+          </div>
+          <div class="ux-chart">
+            <div class="ubar" style="--h:42%"><em>인지</em></div>
+            <div class="ubar" style="--h:66%"><em>비교</em></div>
+            <div class="ubar hi" style="--h:88%"><em>결제</em></div>
+            <div class="ubar" style="--h:54%"><em>재방문</em></div>
+            <div class="ubar" style="--h:34%"><em>공유</em></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. content / brand -->
+      <article class="card span-7 reveal" data-work="content" role="button" tabindex="0" aria-label="로컬 브랜드 콘텐츠 운영 — 프로젝트 개요 보기">
+        <div class="card-top">
+          <span class="card-tag">CONTENT · BRAND</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <h3>로컬 브랜드 콘텐츠 운영</h3>
+          <p>까치농장푸드의 월간 블로그 기획과 비주얼 톤앤매너를 맡아 운영한 사례. 매달 굴러가는 콘텐츠 시스템을 만듭니다.</p>
+        </div>
+        <div class="card-visual" aria-hidden="true">
+          <div class="post">
+            <div class="post-thumb"><span class="thumb-badge">12월 1주</span></div>
+            <div class="post-lines">
+              <b>겨울철 뿌리채소, 이렇게 보관하면 오래 갑니다</b>
+              <i></i><i class="short"></i>
+            </div>
+          </div>
+          <div class="cal"><i>1주</i><i class="on">2주</i><i>3주</i><i>4주</i></div>
+        </div>
+      </article>
+
+      <!-- statement -->
+      <article class="statement reveal">
+        <div class="qmark" aria-hidden="true">“</div>
+        <div>
+          <p>디자인은 예쁜 시안이 아니라, 쓰기 편한 화면에서 완성된다고 믿습니다. 그래서 하다랩은 기획과 구현을 나누지 않고 한 사람이 끝까지 맡습니다.</p>
+          <small>STUDIO NOTE · HADALAB</small>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ services ============ -->
+  <section class="section wrap" id="services">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Services</span>
+        <h2>하다랩이 맡는 일</h2>
+      </div>
+      <p class="head-desc">브랜드의 얼굴을 만들고, 그 얼굴이 실제로 움직이는 화면까지. 필요한 만큼만 골라 맡기실 수 있습니다.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="svc-no">01 · UI/UX</span>
+        <h3>UI/UX 디자인</h3>
+        <p>사용자 흐름과 정보 구조를 정리하고, 와이어프레임에서 프로토타입까지 화면을 설계합니다.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-no">02 · BRAND</span>
+        <h3>브랜드 아이덴티티</h3>
+        <p>로고·컬러·타이포와 명함, SNS 세트까지 한 번에 맞춰 브랜드의 첫인상을 만듭니다.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-no">03 · WEB</span>
+        <h3>웹 퍼블리싱 &amp; 배포</h3>
+        <p>반응형 HTML/CSS/JS로 화면을 구현하고, GitHub Pages·도메인 연결까지 마무리합니다.</p>
+      </article>
+      <article class="svc reveal">
+        <span class="svc-no">04 · CONTENT</span>
+        <h3>콘텐츠 디자인</h3>
+        <p>블로그·상세페이지·썸네일·인포그래픽처럼 계속 쓰이는 콘텐츠를 정돈된 톤으로 만듭니다.</p>
+      </article>
+    </div>
+
+    <div class="process reveal">
+      <div class="pstep"><b>01</b>문의</div>
+      <div class="pstep"><b>02</b>상담 · 견적</div>
+      <div class="pstep"><b>03</b>시안</div>
+      <div class="pstep"><b>04</b>제작 · 배포</div>
+    </div>
+  </section>
+
+  <!-- ============ packages ============ -->
+  <section class="section wrap" id="packages">
+    <div class="section-head reveal">
+      <div>
+        <span class="label">Packages</span>
+        <h2>목적에 맞게 고르는 패키지</h2>
+      </div>
+      <p class="head-desc">정해진 가격표 대신 작업 범위에 맞춰 견적을 냅니다. 아래 범위를 기준으로 편하게 문의해 주세요.</p>
+    </div>
+
+    <div class="packages">
+      <article class="pkg reveal">
+        <div class="pkg-top">
+          <span class="pkg-no">01</span>
+        </div>
+        <h3>스타터 브랜딩</h3>
+        <p class="pkg-for">1인 사업자 · 매장을 처음 시작할 때</p>
+        <div class="pkg-price">패키지 협의</div>
+        <ul class="pkg-list">
+          <li>로고 기본형 + 컬러·타이포 가이드</li>
+          <li>명함 디자인 2종</li>
+          <li>SNS 프로필 · 배너 세트</li>
+        </ul>
+        <button class="btn ghost pkg-cta" type="button" data-open-quote data-package="스타터 브랜딩">이 패키지로 문의 →</button>
+      </article>
+
+      <article class="pkg featured reveal">
+        <div class="pkg-top">
+          <span class="pkg-no">02</span>
+          <span class="pkg-badge">추천</span>
+        </div>
+        <h3>웹 · UI/UX 프로덕트</h3>
+        <p class="pkg-for">소개·서비스 화면이 필요할 때</p>
+        <div class="pkg-price">맞춤 견적</div>
+        <ul class="pkg-list">
+          <li>반응형 랜딩 · 포트폴리오 웹</li>
+          <li>모바일 · 웹 UI/UX 화면 설계</li>
+          <li>실제 웹 배포까지</li>
+        </ul>
+        <button class="btn accent pkg-cta" type="button" data-open-quote data-package="웹 · UI/UX 프로덕트">이 패키지로 문의 →</button>
+      </article>
+
+      <article class="pkg reveal">
+        <div class="pkg-top">
+          <span class="pkg-no">03</span>
+        </div>
+        <h3>월간 디자인 파트너</h3>
+        <p class="pkg-for">콘텐츠와 사이트를 꾸준히 관리할 때</p>
+        <div class="pkg-price">월 정기 계약</div>
+        <ul class="pkg-list">
+          <li>블로그 · 상세페이지 정기 제작</li>
+          <li>웹사이트 상시 업데이트</li>
+          <li>월 단위 일정 · 우선순위 조율</li>
+        </ul>
+        <button class="btn ghost pkg-cta" type="button" data-open-quote data-package="월간 디자인 파트너">이 패키지로 문의 →</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ contact ============ -->
+  <section class="section wrap" id="contact">
+    <div class="contact">
+      <div class="contact-left reveal">
+        <span class="label">Contact</span>
+        <h2>지금 만들고 있는 것,<br>편하게 들려주세요.</h2>
+        <p>정해진 범위나 예산이 없어도 괜찮습니다. 어떤 브랜드이고 무엇이 필요한지 알려 주시면, 맞는 범위와 일정을 함께 정리해 드립니다.</p>
+
+        <button class="email-copy" type="button" id="emailCopy" aria-label="이메일 주소 복사: eno0213@naver.com">
+          <span class="mono">eno0213@naver.com</span>
+          <span class="copy-hint">복사</span>
+          <svg class="copy-ic" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M13 5.5V4.5A1.5 1.5 0 0 0 11.5 3H5.5A1.5 1.5 0 0 0 4 4.5v6A1.5 1.5 0 0 0 5.5 12h1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="contact-acts">
+          <a class="btn primary small" href="mailto:eno0213@naver.com?subject=%5BHADALAB%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">메일로 문의하기</a>
+        </div>
+
+        <ul class="tell-list">
+          <li class="tell-lbl">이런 걸 알려주시면 빨라요</li>
+          <li>어떤 브랜드 · 가게인지 한 줄 소개</li>
+          <li>필요한 화면이나 작업 범위</li>
+          <li>참고하고 싶은 사이트나 이미지</li>
+        </ul>
+
+        <!-- [자리 표시] 오픈카톡·인스타그램 링크가 생기면 아래 주석을 풀고 주소만 바꿔 주세요.
+        <div class="contact-acts">
+          <a class="btn ghost small" href="https://open.kakao.com/o/XXXXXXXX" target="_blank" rel="noopener">오픈카톡</a>
+          <a class="btn ghost small" href="https://instagram.com/XXXXXXXX" target="_blank" rel="noopener">인스타그램</a>
+        </div>
+        -->
+
+        <div class="contact-note">보내 주신 내용을 확인하고 답장드립니다. 급한 건은 메일 제목에 [급함]을 붙여 주세요.</div>
+      </div>
+
+      <div class="contact-right reveal">
+        <div class="form-title">
+          <h3>빠른 견적 문의</h3>
+          <span>SIMPLE FORM</span>
+        </div>
+        <form class="qf" id="contactForm" data-quote-form>
+          <label class="field">
+            <span>원하는 패키지</span>
+            <select name="package">
+              <option value="아직 정하지 못했어요">아직 정하지 못했어요</option>
+              <option value="스타터 브랜딩">스타터 브랜딩</option>
+              <option value="웹 · UI/UX 프로덕트">웹 · UI/UX 프로덕트</option>
+              <option value="월간 디자인 파트너">월간 디자인 파트너</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>희망 일정</span>
+            <input type="text" name="schedule" placeholder="예: 1월 중순 / 2월 초 (미정이어도 괜찮아요)">
+          </label>
+          <label class="field">
+            <span>연락처 <em class="req">필수</em></span>
+            <input type="text" name="contact" required placeholder="이메일 또는 카카오톡 ID">
+          </label>
+          <label class="field">
+            <span>요청 내용 <em class="req">필수</em></span>
+            <textarea name="message" rows="4" required placeholder="만들고 싶은 것, 필요한 화면, 참고하고 싶은 사이트 등을 자유롭게 적어 주세요."></textarea>
+          </label>
+          <button class="btn primary qf-submit" type="submit">문의 내용 정리하기 <span class="arw" aria-hidden="true">→</span></button>
+          <small class="qnote">보내기 전에 입력한 내용을 정리해 보여 드립니다. 메일 앱으로 바로 보내거나, 복사해서 카톡·문자로 보내셔도 됩니다.</small>
+          <div class="quote-result" aria-live="polite">
+            <pre class="quote-preview"></pre>
+            <div class="result-acts">
+              <a class="btn accent qf-mail" href="mailto:eno0213@naver.com">메일 앱으로 보내기</a>
+              <button class="btn ghost qf-copy" type="button">내용 복사</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top">HADALAB<span class="logo-dot" aria-hidden="true"></span></a>
+        <p class="foot-desc">브랜드의 첫인상을 설계하는 디지털 디자인 스튜디오. 기획 · 디자인 · 퍼블리싱을 한 사람이 맡습니다.</p>
+      </div>
+      <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+        <!-- [자리 표시] 아래 주석을 풀고 오픈카톡 · 인스타그램 주소를 넣으면 푸터에 함께 노출됩니다.
+        <a href="https://open.kakao.com/o/XXXXXXXX" target="_blank" rel="noopener">오픈카톡</a>
+        <a href="https://instagram.com/XXXXXXXX" target="_blank" rel="noopener">인스타그램</a>
+        -->
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HADALAB · 대표 민유미</span>
+      <a href="mailto:eno0213@naver.com">eno0213@naver.com</a>
+    </div>
+    <!-- 추후 아래에 사업자등록번호 · 주소 · 통신판매업 신고번호 등을 추가할 수 있습니다.
+    <div class="foot-bottom">
+      <span>사업자등록번호 000-00-00000 · 경남 진주시</span>
+    </div>
+    -->
+  </div>
+</footer>
+
+<!-- ============ work modal ============ -->
+<div class="modal-backdrop" id="workModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="workTitle">
+    <button class="modal-x" type="button" data-close aria-label="닫기">✕</button>
+    <span class="m-tag" id="workTag"></span>
+    <h2 class="m-title" id="workTitle"></h2>
+    <p class="m-sum" id="workSum"></p>
+    <div class="m-meta">
+      <span class="m-lbl">역할</span>
+      <p id="workRole"></p>
+    </div>
+    <div class="m-list-wrap">
+      <span class="m-lbl">진행 내용</span>
+      <ul class="m-list" id="workPoints"></ul>
+    </div>
+    <div class="m-note" id="workNote"></div>
+    <a class="btn primary m-link" id="workLink" href="#" target="_blank" rel="noopener">실제 서비스 보기 <span class="arw" aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<!-- ============ quote modal ============ -->
+<div class="modal-backdrop" id="quoteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <button class="modal-x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="form-title">
+      <h3 id="quoteTitle">빠른 견적 문의</h3>
+      <span>SIMPLE FORM</span>
+    </div>
+    <div id="quoteModalSlot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMAIL = 'eno0213@naver.com';
+
+  /* ---------- header state ---------- */
+  var topbar = $('#topbar');
+  function onScroll() {
+    if (!topbar) return;
+    topbar.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = $('#navToggle');
+  var navLinks = $('#navLinks');
+  function closeNav() {
+    topbar.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function () {
+      var open = topbar.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) closeNav();
+    });
+  }
+
+  /* ---------- smooth anchors ---------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var offset = (topbar ? topbar.offsetHeight : 0) + 14;
+      var y = target.getBoundingClientRect().top + window.scrollY - (id === '#top' ? 0 : offset);
+      window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', id);
+      closeNav();
+    });
+  });
+
+  /* ---------- scroll spy ---------- */
+  var spyLinks = $$('[data-spy]');
+  var spySections = spyLinks.map(function (l) { return document.getElementById(l.getAttribute('data-spy')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && spySections.length) {
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        spyLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('data-spy') === entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    spySections.forEach(function (s) { spyObserver.observe(s); });
+  }
+
+  /* ---------- reveal ---------- */
+  var reveals = $$('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ---------- clipboard ---------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+        return;
+      }
+      resolve(legacyCopy(text));
+    });
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /* ---------- modal helpers ---------- */
+  var lastFocus = null;
+  function openModal(modal) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add('on');
+    document.body.classList.add('lock');
+    var focusTarget = modal.querySelector('[data-autofocus]') || modal.querySelector('input, select, textarea, button, a');
+    if (focusTarget) {
+      setTimeout(function () { try { focusTarget.focus({ preventScroll: true }); } catch (e) { focusTarget.focus(); } }, 60);
+    }
+  }
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('on');
+    if (!$$('.modal-backdrop').some(function (m) { return !m.hidden; })) {
+      document.body.classList.remove('lock');
+    }
+    setTimeout(function () { modal.hidden = true; }, 200);
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+  function openModals() {
+    return $$('.modal-backdrop').filter(function (m) { return !m.hidden; });
+  }
+  $$('.modal-backdrop').forEach(function (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('[data-close]')) closeModal(modal);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    var open = openModals();
+    if (!open.length) return;
+    var modal = open[open.length - 1];
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(modal); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', modal)
+      .filter(function (el) { return el.offsetParent !== null; });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- work data ---------- */
+  var WORKS = {
+    noblecity: {
+      tag: 'LIVE WEB SERVICE',
+      title: '노블시티 실시간 시세표 웹',
+      summary: '마인크래프트 경제 서버의 시세를 한눈에 보는 웹 서비스입니다. 흩어져 있던 시세 정보를 4개 메뉴로 정리하고, 매일 새벽 올라오는 경제뉴스를 반영해 자동으로 갱신되도록 만들었습니다.',
+      role: '기획 · UI/UX 설계 · 퍼블리싱 · 배포 (1인 진행)',
+      points: [
+        '경제뉴스 · 공업품 · 재료 · 수익 계산기, 4개 메뉴로 정보 구조 정리',
+        '공업품 28종 · 재료 157종 시세 데이터를 표로 구조화',
+        '전일 대비 변동률과 가격 추이로 흐름을 바로 읽게 설계',
+        '재료 원가에서 완성품 원가로 이어지는 수익 계산기 구현',
+        '매일 01:10 경제뉴스 반영 자동 갱신 · GitHub Pages로 운영'
+      ],
+      link: 'https://hada-lab-design.github.io/noblecity-prices/'
+    },
+    brand: {
+      tag: 'BRAND IDENTITY',
+      title: '브랜드 아이덴티티 & 인쇄물',
+      summary: '1인 사업자와 소상공인의 첫인상을 만드는 기본기입니다. 로고와 컬러, 명함, SNS 톤앤매너를 한 세트로 맞춰 어디서 봐도 같은 브랜드로 보이게 합니다.',
+      role: '브랜드 정리 · 로고 · 컬러 시스템 · 인쇄물 디자인',
+      points: [
+        '로고 기본형 + 컬러 · 타이포 가이드',
+        '명함 · 스티커 등 인쇄물 2종 디자인',
+        'SNS 프로필 · 배너 세트',
+        '브랜드 톤을 설명하는 짧은 문장 정리'
+      ],
+      note: '이 작업의 실제 이미지는 순차적으로 업데이트할 예정입니다.'
+    },
+    ux: {
+      tag: 'UX · INFORMATION DESIGN',
+      title: 'UX 디자인 & 정보디자인',
+      summary: '무인매장 이용 경험처럼 사람이 화면과 마주치는 순간을 설계합니다. 복잡한 데이터를 읽기 쉬운 구조와 인포그래픽으로 바꾸는 일도 함께 합니다.',
+      role: '사용자 여정 설계 · 정보구조 · 인포그래픽',
+      points: [
+        '무인매장 입장 · 탐색 · 결제 흐름 컨셉 설계',
+        '사용자 여정 지도 · 페르소나 · 화면 흐름 정리',
+        '데이터 기반 정보디자인과 고가독성 인포그래픽',
+        '프로토타입으로 확인할 수 있는 형태까지'
+      ],
+      note: '이 작업의 실제 이미지는 순차적으로 업데이트할 예정입니다.'
+    },
+    content: {
+      tag: 'CONTENT · BRAND',
+      title: '로컬 브랜드 콘텐츠 운영',
+      summary: '까치농장푸드의 월간 블로그 기획과 비주얼 톤앤매너를 맡아 운영한 사례입니다. 기획부터 초안, 썸네일, 발행 준비까지 한 달 단위로 굴러가는 콘텐츠 시스템을 만듭니다.',
+      role: '월간 콘텐츠 기획 · 비주얼 톤 · 운영',
+      points: [
+        '월간 포스팅 캘린더와 주제 기획',
+        '썸네일 · 사진 톤앤매너 통일',
+        '지역 · 계절 이슈를 브랜드 이야기로 연결',
+        '발행 일정 관리와 다음 달 기획 반영'
+      ],
+      note: '블로그 운영 사례입니다. 작업물 이미지는 순차적으로 업데이트할 예정입니다.'
+    }
+  };
+
+  var workModal = $('#workModal');
+  function showWork(key) {
+    var data = WORKS[key];
+    if (!data || !workModal) return;
+    $('#workTag').textContent = data.tag;
+    $('#workTitle').textContent = data.title;
+    $('#workSum').textContent = data.summary;
+    $('#workRole').textContent = data.role;
+
+    var list = $('#workPoints');
+    list.textContent = '';
+    data.points.forEach(function (point) {
+      var li = document.createElement('li');
+      li.textContent = point;
+      list.appendChild(li);
+    });
+
+    var note = $('#workNote');
+    if (data.note) {
+      note.textContent = data.note;
+      note.classList.add('on');
+    } else {
+      note.textContent = '';
+      note.classList.remove('on');
+    }
+
+    var link = $('#workLink');
+    if (data.link) {
+      link.href = data.link;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+
+    openModal(workModal);
+    workModal.querySelector('.modal').scrollTop = 0;
+  }
+  $$('[data-work]').forEach(function (card) {
+    card.addEventListener('click', function () { showWork(card.getAttribute('data-work')); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        showWork(card.getAttribute('data-work'));
+      }
+    });
+  });
+
+  /* ---------- quote form ---------- */
+  var contactForm = $('#contactForm');
+  var modalSlot = $('#quoteModalSlot');
+  if (contactForm && modalSlot) {
+    var clone = contactForm.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    var result = clone.querySelector('.quote-result');
+    if (result) result.classList.remove('on');
+    var preview = clone.querySelector('.quote-preview');
+    if (preview) preview.textContent = '';
+    modalSlot.appendChild(clone);
+  }
+
+  var quoteModal = $('#quoteModal');
+
+  function openQuote(pkg) {
+    if (pkg) {
+      $$('select[name="package"]').forEach(function (sel) {
+        var match = Array.prototype.filter.call(sel.options, function (opt) {
+          return opt.value === pkg || opt.textContent.trim() === pkg;
+        })[0];
+        if (match) sel.value = match.value;
+      });
+    }
+    openModal(quoteModal);
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-open-quote]');
+    if (!trigger) return;
+    e.preventDefault();
+    closeNav();
+    openQuote(trigger.getAttribute('data-package'));
+  });
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('[data-quote-form]');
+    if (!form) return;
+    e.preventDefault();
+
+    var fd = new FormData(form);
+    var pkg = String(fd.get('package') || '아직 정하지 못했어요');
+    var when = String(fd.get('schedule') || '').trim() || '협의 가능';
+    var contact = String(fd.get('contact') || '').trim();
+    var message = String(fd.get('message') || '').trim();
+
+    var lines = [
+      '안녕하세요, 하다랩에 프로젝트 문의를 드립니다.',
+      '',
+      '· 원하는 패키지: ' + pkg,
+      '· 희망 일정: ' + when,
+      '· 연락처: ' + contact,
+      '',
+      '· 요청 내용',
+      message
+    ];
+    var text = lines.join('\n');
+    var subject = '[HADALAB] ' + pkg + ' 문의';
+    var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+
+    var box = form.querySelector('.quote-result');
+    var pre = form.querySelector('.quote-preview');
+    var mailLink = form.querySelector('.qf-mail');
+    if (!box || !pre || !mailLink) return;
+
+    pre.textContent = text;
+    mailLink.href = mailto;
+    box.classList.add('on');
+
+    try { box.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (err) {}
+    toast('문의 내용을 정리했어요. 메일로 보내거나 복사해 주세요.');
+  });
+
+  document.addEventListener('click', function (e) {
+    var copyBtn = e.target.closest('.qf-copy');
+    if (!copyBtn) return;
+    var form = copyBtn.closest('[data-quote-form]');
+    var pre = form ? form.querySelector('.quote-preview') : null;
+    if (!pre || !pre.textContent.trim()) {
+      toast('먼저 문의 내용을 정리해 주세요.');
+      return;
+    }
+    copyText(pre.textContent).then(function (ok) {
+      toast(ok ? '문의 내용을 복사했어요.' : '복사가 안 되면 내용을 길게 눌러 선택해 주세요.');
+    });
+  });
+
+  /* ---------- email copy ---------- */
+  var emailCopy = $('#emailCopy');
+  if (emailCopy) {
+    emailCopy.addEventListener('click', function () {
+      copyText(EMAIL).then(function (ok) {
+        toast(ok ? '이메일 주소를 복사했어요. (' + EMAIL + ')' : '복사가 안 되면 주소를 길게 눌러 선택해 주세요.');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
